@@ -1,0 +1,13 @@
+{
+  "version": 2,
+  "dgSpecHash": "B3uYCZCMbj4=",
+  "success": true,
+  "projectFilePath": "D:\\E-spor\\E-spor\\E-spor\\E-spor.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\ENES\\.nuget\\packages\\microsoft.extensions.dependencyinjection.abstractions\\11.0.0\\microsoft.extensions.dependencyinjection.abstractions.11.0.0.nupkg.sha512",
+    "C:\\Users\\ENES\\.nuget\\packages\\microsoft.extensions.logging.abstractions\\11.0.0\\microsoft.extensions.logging.abstractions.11.0.0.nupkg.sha512",
+    "C:\\Users\\ENES\\.nuget\\packages\\npgsql\\11.0.0\\npgsql.11.0.0.nupkg.sha512",
+    "C:\\Users\\ENES\\.nuget\\packages\\system.diagnostics.diagnosticsource\\11.0.0\\system.diagnostics.diagnosticsource.11.0.0.nupkg.sha512"
+  ],
+  "logs": []
+}
