@@ -1,7 +1,6 @@
 -- =====================================================================
 -- E-SPOR TURNUVA VERITABANI (PostgreSQL)
 -- Tablolar, FK bagimliliklarina gore dogru sirayla olusturulur.
--- Not: Tanimlayicilarda Turkce karakter (i, s, g...) kullanilmadi.
 -- =====================================================================
 
 -- ---------------------------------------------------------------
@@ -67,13 +66,13 @@ CREATE TABLE Turnuva (
     BaslangicTarihi DATE NOT NULL,
     BitisTarihi     DATE NOT NULL,
     OdulHavuzu      NUMERIC(14,2) CHECK (OdulHavuzu >= 0),
-    OyunID          INT NOT NULL REFERENCES Oyun(OyunID),    -- oyun silinince turnuva silinmesin
+    OyunID          INT NOT NULL REFERENCES Oyun(OyunID), 
     MekanID         INT NOT NULL REFERENCES Mekan(MekanID),
     CHECK (BitisTarihi >= BaslangicTarihi)
 );
 
 -- ---------------------------------------------------------------
--- 4) ALT TIPLER (PK = FK: KisiID hem birincil anahtar hem yabanci anahtar)
+-- 4) ALT TIPLER 
 -- ---------------------------------------------------------------
 CREATE TABLE Koc (
     KisiID   INT PRIMARY KEY,
@@ -129,7 +128,7 @@ CREATE TABLE Bilet (
     KoltukNo    INT NOT NULL CHECK (KoltukNo > 0),
     Fiyat       NUMERIC(8,2) NOT NULL CHECK (Fiyat >= 0),
     SatisTarihi DATE NOT NULL DEFAULT CURRENT_DATE,
-    UNIQUE (TurnuvaID, KoltukNo)   -- ayni koltuk ayni turnuvada iki kez satilmaz
+    UNIQUE (TurnuvaID, KoltukNo)   
 );
 
 -- ---------------------------------------------------------------
@@ -137,9 +136,9 @@ CREATE TABLE Bilet (
 -- ---------------------------------------------------------------
 CREATE TABLE Asama (
     TurnuvaID INT NOT NULL REFERENCES Turnuva(TurnuvaID) ON DELETE CASCADE,
-    AsamaNo   INT NOT NULL,                       -- SERIAL degil: turnuva icinde 1,2,3...
-    Ad        VARCHAR(50) NOT NULL,               -- Grup, Ceyrek Final, Yari Final, Final
-    PRIMARY KEY (TurnuvaID, AsamaNo)              -- bilesik PK: TurnuvaID hem PK hem FK
+    AsamaNo   INT NOT NULL,
+    Ad        VARCHAR(50) NOT NULL,             
+    PRIMARY KEY (TurnuvaID, AsamaNo)            
 );
 
 CREATE TABLE Mac (
@@ -147,13 +146,13 @@ CREATE TABLE Mac (
     TurnuvaID INT NOT NULL,
     AsamaNo   INT NOT NULL,
     MacTarihi DATE NOT NULL,
-    MacSuresi INT CHECK (MacSuresi > 0),          -- dakika cinsinden
-    FOREIGN KEY (TurnuvaID, AsamaNo)              -- tek bilesik FK
+    MacSuresi INT CHECK (MacSuresi > 0),        
+    FOREIGN KEY (TurnuvaID, AsamaNo)            
         REFERENCES Asama(TurnuvaID, AsamaNo) ON DELETE CASCADE
 );
 
 -- ---------------------------------------------------------------
--- 7) ARA TABLOLAR (bilesik PK; PK/FK alanlari)
+-- 7) ARA TABLOLAR 
 -- ---------------------------------------------------------------
 CREATE TABLE MacTakim (
     MacID   INT NOT NULL REFERENCES Mac(MacID)     ON DELETE CASCADE,
@@ -200,5 +199,5 @@ CREATE TABLE OyuncuIstatistik (
     Kill        INT NOT NULL DEFAULT 0 CHECK (Kill   >= 0),
     Death       INT NOT NULL DEFAULT 0 CHECK (Death  >= 0),
     Assist      INT NOT NULL DEFAULT 0 CHECK (Assist >= 0),
-    UNIQUE (MacID, KisiID)        -- bir oyuncunun bir maca tek istatistik satiri
+    UNIQUE (MacID, KisiID)      
 );

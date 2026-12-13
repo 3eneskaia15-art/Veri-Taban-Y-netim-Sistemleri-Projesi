@@ -1,15 +1,12 @@
--- =====================================================================
 -- E-SPOR TURNUVA VERITABANI: FONKSIYON / SAKLI YORDAM VE TRIGGER'LAR
--- Bu dosya tablolar olusturulduktan SONRA calistirilmalidir.
 -- =====================================================================
 
 -- =====================================================================
--- BOLUM 1: FONKSIYONLAR / SAKLI YORDAMLAR (uygulamadan cagrilacak)
+-- BOLUM 1: FONKSIYONLAR / SAKLI YORDAMLAR
 -- =====================================================================
 
 -- ---------------------------------------------------------------
 -- F1) sp_bilet_sat : Bilet satisi yapar, olusan BiletID'yi dondurur.
--- Cagri: CALL sp_bilet_sat(1, 1, 'VIP', 10, 500, NULL);
 -- ---------------------------------------------------------------
 CREATE OR REPLACE PROCEDURE sp_bilet_sat(
     p_izleyici INT,
@@ -34,7 +31,6 @@ $$;
 -- ---------------------------------------------------------------
 -- F2) fn_takim_puan_durumu : Turnuvadaki takimlarin puan tablosu.
 -- Galibiyet = 3 puan, Beraberlik = 1 puan, Maglubiyet = 0 puan.
--- Cagri: SELECT * FROM fn_takim_puan_durumu(1);
 -- ---------------------------------------------------------------
 CREATE OR REPLACE FUNCTION fn_takim_puan_durumu(p_turnuva_id INT)
 RETURNS TABLE (
@@ -46,7 +42,7 @@ RETURNS TABLE (
     beraberlik BIGINT,
     puan       BIGINT
 )
-LANGUAGE sql
+LANGUAGE SQL
 AS $$
     SELECT t.TakimNo,
            t.TakimAdi,
@@ -67,7 +63,6 @@ $$;
 
 -- ---------------------------------------------------------------
 -- F3) fn_oyuncu_kd : Oyuncunun toplam Kill / Death orani.
--- Cagri: SELECT fn_oyuncu_kd(5);
 -- ---------------------------------------------------------------
 CREATE OR REPLACE FUNCTION fn_oyuncu_kd(p_kisi_id INT)
 RETURNS NUMERIC AS $$
@@ -89,16 +84,15 @@ $$ LANGUAGE plpgsql;
 
 -- ---------------------------------------------------------------
 -- F4) fn_turnuva_bilet_geliri : Turnuvanin toplam bilet geliri.
--- Cagri: SELECT fn_turnuva_bilet_geliri(1);
 -- ---------------------------------------------------------------
 CREATE OR REPLACE FUNCTION fn_turnuva_bilet_geliri(p_turnuva_id INT)
 RETURNS NUMERIC AS $$
     SELECT COALESCE(SUM(Fiyat), 0) FROM Bilet WHERE TurnuvaID = p_turnuva_id;
-$$ LANGUAGE sql;
+$$ LANGUAGE SQL;
 
 
 -- =====================================================================
--- BOLUM 2: TRIGGER'LAR (otomatik calisir)
+-- BOLUM 2: TRIGGER'LAR
 -- =====================================================================
 
 -- ---------------------------------------------------------------
@@ -167,8 +161,6 @@ FOR EACH ROW EXECUTE FUNCTION trg_fn_mac_tarih_kontrol();
 -- ---------------------------------------------------------------
 -- T3) trg_mactakim_sonuc : Bir macin iki takiminin da skoru girilince
 -- Sonuc alanlari (Galibiyet / Maglubiyet / Beraberlik) otomatik dolar.
--- (Sonuc guncellemesi sadece Sonuc kolonunu degistirdigi icin,
---  "UPDATE OF Skor" sayesinde trigger tekrar tetiklenmez.)
 -- ---------------------------------------------------------------
 CREATE OR REPLACE FUNCTION trg_fn_mactakim_sonuc()
 RETURNS TRIGGER AS $$
@@ -224,7 +216,7 @@ BEFORE INSERT OR UPDATE ON Oyuncu
 FOR EACH ROW EXECUTE FUNCTION trg_fn_oyuncu_koc_takim();
 
 -- ---------------------------------------------------------------
--- T5 (EKSTRA) trg_mactakim_takim_siniri : Bir macta en fazla 2 takim.
+-- T5) trg_mactakim_takim_siniri : Bir macta en fazla 2 takim.
 -- ---------------------------------------------------------------
 CREATE OR REPLACE FUNCTION trg_fn_mactakim_takim_siniri()
 RETURNS TRIGGER AS $$

@@ -1,11 +1,3 @@
--- =====================================================================
--- E-SPOR TURNUVA VERITABANI: ORNEK VERILER
--- CALISTIRMA SIRASI: 1) 01_tablolar.sql  2) 02_fonksiyon_trigger.sql  3) bu dosya
--- (Trigger'lar aktifken calistirilir; MacTakim.Sonuc otomatik dolar.)
--- Kisi ID araliklari: Koc 1-4, Oyuncu 5-24, Hakem 25-27, Spiker 28-30,
---                     Izleyici 31-40
--- =====================================================================
-
 -- ---------------- Kisi (ust tip) ----------------
 INSERT INTO Kisi (KisiID, Ad, Soyad, DogumTarihi, Memleket, KisiTuru) VALUES
 -- Koclar
@@ -89,12 +81,14 @@ INSERT INTO Turnuva (TurnuvaID, Ad, TurnuvaCapi, BaslangicTarihi, BitisTarihi, O
 (3, 'Bahar Dostluk Kupasi',          'DostlukMaci',   '2027-03-05', '2027-03-07',  10000.00, 3, 3);
 
 -- ---------------- Alt tipler ----------------
+-- Koc 
 INSERT INTO Koc (KisiID, TakimNo, LisansNo) VALUES
 (1, 1, 'LSN-0001'),
 (2, 2, 'LSN-0002'),
 (3, 3, 'LSN-0003'),
 (4, 4, 'LSN-0004');
 
+-- Oyuncu 
 INSERT INTO Oyuncu (KisiID, TakimNo, KocID, Rol, KontratBitis) VALUES
 (5,  1, 1, 'Duelist',    '2027-12-31'),
 (6,  1, 1, 'Controller', '2027-12-31'),
@@ -131,7 +125,7 @@ INSERT INTO Izleyici (KisiID, TuttuguTakimNo) VALUES
 (31, 1), (32, 2), (33, 3), (34, 4), (35, 1),
 (36, 2), (37, 3), (38, 4), (39, 1), (40, NULL);
 
--- ---------------- Bilet (trigger T1: kapasite kontrolu) ----------------
+-- ---------------- Bilet ----------------
 INSERT INTO Bilet (IzleyiciID, TurnuvaID, BiletCesidi, KoltukNo, Fiyat, SatisTarihi) VALUES
 (31, 1, 'VIP',     1,   500.00, '2026-10-20'),
 (32, 1, 'VIP',     2,   500.00, '2026-10-21'),
@@ -147,7 +141,7 @@ INSERT INTO Bilet (IzleyiciID, TurnuvaID, BiletCesidi, KoltukNo, Fiyat, SatisTar
 (32, 3, 'Economy', 10,  100.00, '2026-12-05'),
 (33, 3, 'Loca',    3,   400.00, '2026-12-06');
 
--- ---------------- Asama (zayif varlik) ----------------
+-- ---------------- Asama ----------------
 INSERT INTO Asama (TurnuvaID, AsamaNo, Ad) VALUES
 (1, 1, 'Grup'),
 (1, 2, 'Final'),
@@ -155,7 +149,7 @@ INSERT INTO Asama (TurnuvaID, AsamaNo, Ad) VALUES
 (2, 2, 'Final'),
 (3, 1, 'Final');
 
--- ---------------- Mac (trigger T2: tarih kontrolu) ----------------
+-- ---------------- Mac ----------------
 INSERT INTO Mac (MacID, TurnuvaID, AsamaNo, MacTarihi, MacSuresi) VALUES
 (1, 1, 1, '2026-11-10', 42),
 (2, 1, 1, '2026-11-11', 38),
@@ -165,7 +159,7 @@ INSERT INTO Mac (MacID, TurnuvaID, AsamaNo, MacTarihi, MacSuresi) VALUES
 (6, 2, 2, '2026-12-07', 50),
 (7, 3, 1, '2027-03-06', NULL);   -- henuz oynanmadi
 
--- ---------------- MacTakim (Sonuc'u trigger T3 otomatik doldurur) ----------------
+-- ---------------- MacTakim ----------------
 INSERT INTO MacTakim (MacID, TakimNo, Skor) VALUES
 (1, 1, 13), (1, 2, 9),
 (2, 3, 13), (2, 4, 7),
@@ -231,8 +225,7 @@ INSERT INTO OyuncuIstatistik (MacID, KisiID, Skor, Kill, Death, Assist) VALUES
 (6, 11, 1600, 13, 23, 6);
 
 -- ---------------------------------------------------------------------
--- SERIAL sayaclarini guncelle (ID'leri elle verdigimiz icin gerekli).
--- Aksi halde uygulama yeni kayit eklerken "duplicate key" hatasi alir.
+-- SERIAL sayaclarini guncelle
 -- ---------------------------------------------------------------------
 SELECT setval(pg_get_serial_sequence('kisi', 'kisiid'),                       (SELECT MAX(KisiID) FROM Kisi));
 SELECT setval(pg_get_serial_sequence('takim', 'takimno'),                     (SELECT MAX(TakimNo) FROM Takim));
